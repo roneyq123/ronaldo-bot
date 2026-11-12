@@ -58,7 +58,7 @@ local Fix = {
 
 		if link:match("?") then link = link:match("(.*?)"):gsub("?","") end
 		link = link:gsub("tiktok.com",Config.Domains.TikTok)
-		link = link:gsub("//vt","//vm") -- Change the 'vt' subdomain to 'vm' to work with tfxktok
+		link = link:gsub("//vt","//vm") -- Change the 'vt' subdomain to 'vm'
 
 		FixLink(message,link) return 1
 	end,
@@ -69,6 +69,7 @@ local Fix = {
 
 		if link:match("?") then link = link:match("(.*?)"):gsub("?","") end
 		link = link:gsub("reddit.com",Config.Domains.Reddit)
+		link = link:gsub("//old.","//") -- Remove 'old' subdomain
 
 		FixLink(message,link) return 1
 	end,
