@@ -48,6 +48,7 @@ local Fix = {
 
 		if link:match("?") then link = link:match("(.*?)"):gsub("?","") end
 		link = link:gsub("instagram.com",Config.Domains.Instagram)
+		link = link:gsub("//www.","//") -- Remove 'www' subdomain
 
 		FixLink(message,link) return 1
 	end,
